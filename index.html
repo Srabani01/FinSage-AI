@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinSage AI — Financial Intelligence Engine</title>
+    <meta name="description" content="AI-powered financial intelligence platform with real-time market data, health scoring, and context-aware chatbot." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+<!--
+=================================================================
+  FINSAGE AI — PROJECT SETUP GUIDE
+=================================================================
+
+📁 PROJECT STRUCTURE:
+─────────────────────
+  finsage-ai/
+  ├── index.html          ← This file (copy to project root)
+  ├── package.json        ← See content below
+  ├── vite.config.js      ← See content below
+  └── src/
+      ├── main.jsx        ← React entry point (see below)
+      ├── App.jsx         ← Main app component
+      ├── utils.js        ← Utilities, DB, scoring logic
+      └── styles.css      ← Full design system
+
+
+📄 src/main.jsx:
+─────────────────
+  import React from 'react'
+  import ReactDOM from 'react-dom/client'
+  import App from './App.jsx'
+
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>
+  )
+
+
+📄 package.json:
+─────────────────
+  {
+    "name": "finsage-ai",
+    "version": "1.0.0",
+    "type": "module",
+    "scripts": {
+      "dev":   "vite",
+      "build": "vite build",
+      "preview": "vite preview"
+    },
+    "dependencies": {
+      "react":     "^18.2.0",
+      "react-dom": "^18.2.0"
+    },
+    "devDependencies": {
+      "@vitejs/plugin-react": "^4.0.0",
+      "vite": "^4.4.0"
+    }
+  }
+
+
+📄 vite.config.js:
+───────────────────
+  import { defineConfig } from 'vite'
+  import react from '@vitejs/plugin-react'
+
+  export default defineConfig({
+    plugins: [react()],
+  })
+
+
+🚀 HOW TO RUN:
+───────────────
+  1. Create project folder:
+       mkdir finsage-ai && cd finsage-ai
+
+  2. Copy these files into src/ folder:
+       src/App.jsx
+       src/utils.js
+       src/styles.css
+
+  3. Create src/main.jsx (see above)
+
+  4. Copy this file as index.html (project root)
+
+  5. Create package.json and vite.config.js (see above)
+
+  6. Install dependencies:
+       npm install
+
+  7. Start development server:
+       npm run dev
+
+  8. Open browser:
+       http://localhost:5173
+
+
+🔐 AUTH NOTES:
+───────────────
+  - Passwords are hashed with SHA-256 (Web Crypto API)
+  - All data stored in localStorage (simulates MongoDB)
+  - JWT tokens are base64-encoded for session management
+  - For production: replace localStorage with real MongoDB + Node.js backend
+
+
+🤖 AI CHATBOT:
+───────────────
+  - Uses Anthropic Claude API directly from browser
+  - In production: proxy through your Node.js backend to protect API key
+  - Model: claude-sonnet-4-20250514
+  - Context-aware: injects user's full financial profile into system prompt
+
+
+📈 STOCK DATA:
+───────────────
+  - Currently uses simulated data (refreshes every 5s)
+  - For live data: integrate Alpha Vantage, Yahoo Finance, or NSE API
+  - Replace generateStockData() in utils.js with real API calls
+
+
+🗄️ PRODUCTION BACKEND (Node.js + MongoDB):
+────────────────────────────────────────────
+  Replace DB helpers in utils.js with API calls:
+    DB.getUsers()    → GET  /api/users
+    DB.saveUsers()   → POST /api/users
+    DB.getProfiles() → GET  /api/profiles/:userId
+    DB.saveProfiles()→ PUT  /api/profiles/:userId
+    DB.getChats()    → GET  /api/chats/:userId
+    DB.saveChats()   → POST /api/chats/:userId
+
+=================================================================
+-->
